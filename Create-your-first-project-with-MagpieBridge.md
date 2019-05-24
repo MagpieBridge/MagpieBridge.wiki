@@ -45,3 +45,20 @@ The results of the analysis must implement `magpiebridge.core.AnalysisResult`, s
 9. A jar file will be created in the `target` directory. If you built the tutorial project, it is `HelloWorld-1.0-SNAPSHOT.jar`. 
 
 10. Use this jar file as langauge server in IDEs.
+
+11. We show how to run this HelloWorld server in Eclipse, configurations for other IDEs or editors can be found [here](https://github.com/MagpieBridge/CryptoLSPDemo)
+ - make sure you installed lsp4e [http://download.eclipse.org/lsp4e/releases/latest/](http://download.eclipse.org/lsp4e/releases/latest/) in Eclipse
+ - create a new launch configuration called HelloWorld
+![](https://github.com/MagpieBridge/MagpieBridge/blob/develop/doc/runconfig.PNG)
+-  open Eclipse->Window->Preferences->Language Servers
+-  click add -> Text -> Java Source File -> Program -> HelloWord ->OK
+![](https://github.com/MagpieBridge/MagpieBridge/blob/develop/doc/setup.PNG)
+
+11. Now you can test if it works for a demo project.
+
+12. Import [DemoProject](https://github.com/MagpieBridge/Tutorial1/tree/master/src/test/resources/DemoProject) as Maven project in Eclipse.
+
+13. Open a Java file in this project, this will trigger the server to run analysis.
+
+14. When the analysis finishes, server sends results to Eclipse. In the following screenshot you see a sensitive flow was detected and the sink is underlined, 
+![](https://github.com/MagpieBridge/MagpieBridge/blob/develop/doc/warning.png)
