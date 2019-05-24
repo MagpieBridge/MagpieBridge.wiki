@@ -42,6 +42,6 @@ The results of the analysis must implement `magpiebridge.core.AnalysisResult`, s
 
 8. `mvn install` in the project root. 
 
-9. A jar file will be created in the `target` directory. If you built the tuorial project, it is `HelloWorld-1.0-SNAPSHOT.jar`. 
+9. A jar file will be created in the `target` directory. If you built the tutorial project, it is `HelloWorld-1.0-SNAPSHOT.jar`. 
 
 10. Use this jar file as langauge server in IDEs.
