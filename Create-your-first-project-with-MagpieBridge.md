@@ -18,9 +18,9 @@ The tutorial project can be found on [`https://github.com/MagpieBridge/Tutorial1
 4. Create a class [`SimpleTransformer.java`](https://github.com/MagpieBridge/Tutorial1/blob/master/src/main/java/SimpleTransformer.java) which performs a very simple intra-procedural [Taint Analysis](https://github.com/MagpieBridge/Tutorial1/blob/master/src/main/java/TaintAnalysis.java). 
 The results of the analysis must implement `magpiebridge.core.AnalysisResult`, see [`Result.java`](https://github.com/MagpieBridge/Tutorial1/blob/master/src/main/java/Result.java). The source code position from wala is preserved in each corresponding Jimple Unit in form of Tag. Use the following lines to get the source code position of a Jimple Unit.
 ~~~ 
-Unit n = ...;
-PositionInfoTag tag = (PositionInfoTag) n.getTag("PositionInfoTag");
-Position stmtPos = tag.getPositionInfo().getStmtPosition();
+    Unit n = ...;
+    PositionInfoTag tag = (PositionInfoTag) n.getTag("PositionInfoTag");
+    Position stmtPos = tag.getPositionInfo().getStmtPosition();
 ~~~ 
 
 5. Create a class [`SimpleServerAnalysis.java`](https://github.com/MagpieBridge/Tutorial1/blob/master/src/main/java/SimpleServerAnalysis.java) which implements `magpiebridge.core.ServerAnalysis`. You need the following lines to parse java source code and load classes into the Scene.
