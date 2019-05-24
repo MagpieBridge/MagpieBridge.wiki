@@ -16,7 +16,7 @@ The tutorial project can be found on [`https://github.com/MagpieBridge/Tutorial1
 ~~~
 
 4. Create a class [`SimpleTransformer.java`](https://github.com/MagpieBridge/Tutorial1/blob/master/src/main/java/SimpleTransformer.java) which performs a very simple intra-procedural [Taint Analysis](https://github.com/MagpieBridge/Tutorial1/blob/master/src/main/java/TaintAnalysis.java). 
-The results of the taint analysis must implement `magpiebridge.core.AnalysisResult`, see class [`Result.java`](https://github.com/MagpieBridge/Tutorial1/blob/master/src/main/java/Result.java).
+The results of the analysis must implement `magpiebridge.core.AnalysisResult`, see class [`Result.java`](https://github.com/MagpieBridge/Tutorial1/blob/master/src/main/java/Result.java).
 
 5. Create a class [`SimpleServerAnalysis.java`](https://github.com/MagpieBridge/Tutorial1/blob/master/src/main/java/SimpleServerAnalysis.java) which implements `magpiebridge.core.ServerAnalysis`. You need the following lines to parse java source code and load classes into the Scene.
 ~~~
