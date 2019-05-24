@@ -23,7 +23,7 @@ The results of the analysis must implement `magpiebridge.core.AnalysisResult`, s
     Position stmtPos = tag.getPositionInfo().getStmtPosition();
 ~~~ 
 
-5. Create a class [`SimpleServerAnalysis.java`](https://github.com/MagpieBridge/Tutorial1/blob/master/src/main/java/SimpleServerAnalysis.java) which implements `magpiebridge.core.ServerAnalysis`. You need the following lines to parse java source code and load classes into the Scene.
+5. Create a class [`SimpleServerAnalysis.java`](https://github.com/MagpieBridge/Tutorial1/blob/master/src/main/java/SimpleServerAnalysis.java) which implements `magpiebridge.core.ServerAnalysis`. You need the following lines to parse java source code and load classes into the soot Scene.
 ~~~
     WalaClassLoader loader = new WalaClassLoader(srcPath, libPath, null);
     List<SootClass> sootClasses = loader.getSootClasses();
