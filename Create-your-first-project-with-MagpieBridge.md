@@ -54,7 +54,7 @@ The results of the analysis must implement `magpiebridge.core.AnalysisResult`, s
 -  Click add -> Text -> Java Source File -> Program -> HelloWord ->OK
 ![](https://github.com/MagpieBridge/MagpieBridge/blob/develop/doc/setup.PNG)
 
-11. Now you can test if it works for a demo project.
+12. Now you can test if it works for a demo project.
 
 - Import [DemoProject](https://github.com/MagpieBridge/Tutorial1/tree/master/src/test/resources/DemoProject) as Maven project in Eclipse.
 
