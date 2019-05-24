@@ -1,6 +1,6 @@
 In this tutorial we show you how to integrate a soot-based analysis into IDEs with MagpieBridge
 
-The tutorial project can be found on `https://github.com/MagpieBridge/Tutorial1.git`
+The tutorial project can be found on [`https://github.com/MagpieBridge/Tutorial1.git`](https://github.com/MagpieBridge/Tutorial1)
 
 1. Create an empty maven project
 2. Add dependencies as specified in this [pom.xml](https://github.com/MagpieBridge/Tutorial1/blob/master/pom.xml)
@@ -26,7 +26,7 @@ The results of the taint analysis must implement `magpiebridge.core.AnalysisResu
     jimpleConverter.convertAllClasses(); 
 ~~~
 
-6. In `SimpleServerAnalysis.java` Add a `SimpleTransformer` instance to the corresponding soot pack "jtp", for inter-procedural analysis add it to "wjtp". Run the corresponding soot packs. 
+6. In `SimpleServerAnalysis.java`, add a `SimpleTransformer` instance to the corresponding soot pack "jtp", for inter-procedural analysis add it to "wjtp". Run the corresponding soot packs. 
 ~~~
     Transform transform = new Transform("jtp.analysis", t);
     PackManager.v().getPack("jtp").add(transform);
