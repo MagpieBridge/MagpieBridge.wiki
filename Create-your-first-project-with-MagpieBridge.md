@@ -33,6 +33,7 @@ Second, you need the following lines to parse java source code with wala and loa
     JimpleConverter jimpleConverter = new JimpleConverter(sootClasses);
     jimpleConverter.convertAllClasses(); 
 ~~~
+If you don't need very precise source code position, you can also just use soot to load all classes (bytecode). However, then you can only get line numbers. 
 
 6. In `SimpleServerAnalysis.java`, add a `SimpleTransformer` instance to the corresponding soot pack "jtp", for inter-procedural analysis add it to "wjtp". Run the corresponding soot packs. 
 ~~~
