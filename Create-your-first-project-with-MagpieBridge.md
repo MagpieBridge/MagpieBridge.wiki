@@ -16,7 +16,7 @@ The tutorial project can be found on [`https://github.com/MagpieBridge/Tutorial1
 ~~~
 
 4. Create a class [`SimpleTransformer.java`](https://github.com/MagpieBridge/Tutorial1/blob/master/src/main/java/SimpleTransformer.java) which performs a very simple intra-procedural [Taint Analysis](https://github.com/MagpieBridge/Tutorial1/blob/master/src/main/java/TaintAnalysis.java) using soot. 
-The results of the analysis must implement `magpiebridge.core.AnalysisResult`, see [`Result.java`](https://github.com/MagpieBridge/Tutorial1/blob/master/src/main/java/Result.java). The source code position from wala is preserved in each corresponding Jimple Unit in form of Tag. Use the following lines to get the source code position of a Jimple Unit (see usage in [`TaintAnalyis.java`].(https://github.com/MagpieBridge/Tutorial1/blob/master/src/main/java/TaintAnalysis.java))
+The results of the analysis must implement `magpiebridge.core.AnalysisResult`, see [`Result.java`](https://github.com/MagpieBridge/Tutorial1/blob/master/src/main/java/Result.java). The source code position from wala is preserved in each corresponding Jimple Unit in form of Tag. Use the following lines to get the source code position of a Jimple Unit (see usage in [`TaintAnalyis.java`](https://github.com/MagpieBridge/Tutorial1/blob/master/src/main/java/TaintAnalysis.java)).
 ~~~ 
     Unit n = ...;
     PositionInfoTag tag = (PositionInfoTag) n.getTag("PositionInfoTag");
