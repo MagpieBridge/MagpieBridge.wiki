@@ -2,5 +2,5 @@ MagpieBridge uses the Language Server Protocol to integrate program analyses int
 presents an interface in terms of high-level analysis abstractions. The overall workflow is shown in the following figure.
 
 <p align="center">
-    <img src="https://github.com/MagpieBridge/MagpieBridge/blob/master/doc/workflow.PNG" width="800">
+    <img src="https://github.com/MagpieBridge/MagpieBridge/blob/develop/doc/workflow.PNG" width="800">
 </p>
