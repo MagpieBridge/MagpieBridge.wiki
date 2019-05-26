@@ -50,7 +50,7 @@ If you don't need very precise source code position, you can also just use soot 
 
 10. Use this jar file as langauge server in IDEs.
 
-11. We show how to run this HelloWorld server in Eclipse, configurations for other IDEs or editors can be found [here](https://github.com/MagpieBridge/CryptoLSPDemo)
+11. We show how to run this HelloWorld server in Eclipse and Visual Studio Code, configurations for other IDEs or editors can be found [here](https://github.com/MagpieBridge/CryptoLSPDemo)
  - Make sure you installed lsp4e [http://download.eclipse.org/lsp4e/releases/latest/](http://download.eclipse.org/lsp4e/releases/latest/) in Eclipse
  - Create a new launch configuration called HelloWorld
 ![](https://github.com/MagpieBridge/MagpieBridge/blob/develop/doc/runconfig.PNG)
@@ -66,3 +66,15 @@ If you don't need very precise source code position, you can also just use soot 
 
 - When the analysis finishes, server sends results to Eclipse. In the following screenshot you see a sensitive flow was detected and the sink is underlined, 
 ![](https://github.com/MagpieBridge/MagpieBridge/blob/develop/doc/warning.png)
+
+13. Run the server in Visual Studio Code you need configuration files in the [vscode directory](https://github.com/MagpieBridge/Tutorial1/tree/master/vscode)
+- compile and install Visual Studio Code extension from terminal:
+~~~
+cd PATH\\TO\\vscode
+npm install
+npm install -g vsce
+vsce package
+code --install-extension HelloWorld-0.0.1.vsix
+~~~
+- In Visual Studio Code it shows the data-flow path as related information in the warning messsage.
+![](https://github.com/MagpieBridge/MagpieBridge/blob/develop/doc/warningvscode.png)
