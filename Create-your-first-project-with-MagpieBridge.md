@@ -51,7 +51,8 @@ If you don't need very precise source code position, you can also just use soot 
 10. Use this jar file as langauge server in IDEs.
 
 11. We show how to run this HelloWorld server in Eclipse and Visual Studio Code, configurations for other IDEs or editors can be found [here](https://github.com/MagpieBridge/CryptoLSPDemo)
- - Make sure you installed lsp4e [http://download.eclipse.org/lsp4e/releases/latest/](http://download.eclipse.org/lsp4e/releases/latest/) in Eclipse
+ - Make sure you have Java (tested version: jdk-8u211-windows-x64) and Maven (tested version: apache-maven-3.6.1) installed and they are added to the PATH variable of the operating system. Maven is used to resolve project dependencies. For the DemoProject it is not important, since the project has no external dependecy.
+ - Make sure you installed lsp4e [http://download.eclipse.org/lsp4e/releases/latest/](http://download.eclipse.org/lsp4e/releases/latest/) in Eclipse (tested version: eclipse-java-photon-R-win32-x86_64)
  - Create a new launch configuration called HelloWorld
 ![](https://github.com/MagpieBridge/MagpieBridge/blob/develop/doc/runconfig.PNG)
 -  Open Eclipse->Window->Preferences->Language Servers
