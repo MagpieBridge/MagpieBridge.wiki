@@ -1,0 +1,1 @@
+In this tutorial, you will learn how you can use MagpieBridge to present any results in IDEs. 
