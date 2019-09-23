@@ -1,4 +1,4 @@
-In this tutorial we show you how to integrate a soot-based analysis into IDEs with MagpieBridge
+In this tutorial we show you how to integrate a soot-based analysis into IDEs with MagpieBridge (Please use the [ECOOP19 release](https://github.com/MagpieBridge/MagpieBridge/releases/tag/ECOOP19) for this tutorial.) 
 
 The tutorial project can be found on [`https://github.com/MagpieBridge/Tutorial1.git`](https://github.com/MagpieBridge/Tutorial1)
 
