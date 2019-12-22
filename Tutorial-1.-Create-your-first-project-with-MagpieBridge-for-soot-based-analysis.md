@@ -61,7 +61,7 @@ If you don't need very precise source code position, you can also just use soot 
 
 12. Now you can test if it works for a demo project.
 
-- Import [DemoProject](https://github.com/MagpieBridge/Tutorial1/tree/master/src/test/resources/DemoProject) as Maven project in Eclipse.
+- Import [DemoProject](https://github.com/MagpieBridge/DemoProject/tree/master) as Maven project in Eclipse.
 
 - Open a Java file in this project, this will trigger the server to run analysis.
 
