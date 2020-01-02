@@ -1,7 +1,6 @@
 In this tutorial, you will learn how you can use MagpieBridge to present any results in IDEs. VS Code is used for this tutorial, please install it in advance.
 
-The **goal** of this tutorial is to use MagpieBridge to write a language server which displays results read from a JSON file in a code editor when the DemoProject is opened. Of course, you can provide the results in any other file formats.   
-
+The **goal** of this tutorial is to use MagpieBridge to write a language server which displays results read from a JSON file in a code editor when the DemoProject is opened. Of course, you can provide the results in any other file formats or computed at run time.
 
 Please check out the following projects:
 
@@ -132,7 +131,7 @@ public void analyze(Collection<? extends Module> files, MagpieServer server, boo
 }
 ~~~
 
-8. In the project root, run `mvn install` to build a JAR file `tutorial2-1.0-SNAPSHOT.jar` of your project. This JAR file can be used as a language server in IDEs with `java -jar tutorial2-1.0-SNAPSHOT.jar PATH\TO\preparedResults.json`(see step 10 upwards in [Tutorial1](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-1.-Create-your-first-project-with-MagpieBridge-for-soot-based-analysis)).
+8. In the project root, run `mvn install` to build a JAR file `tutorial2-0.0.1-SNAPSHOT.jar` of your project. This JAR file can be used as a language server in IDEs with `java -jar tutorial2-0.0.1-SNAPSHOT.jar PATH\TO\preparedResults.json`(see step 10 upwards in [Tutorial1](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-1.-Create-your-first-project-with-MagpieBridge-for-soot-based-analysis)).
 
 9. After configuring this JAR file as a language server, try it with the DemoProject by opening the Example.java file in an editor. 
 
@@ -161,7 +160,7 @@ public void analyze(Collection<? extends Module> files, MagpieServer server, boo
 - build jar file with `mvn install`
 - make sure you can call the command `cp` (copy) in your machine, since in [package.json](https://github.com/MagpieBridge/Tutorial2/blob/master/vscode/package.json), the following script is used before compile the vscode extension: 
 ~~~
-"vscode:prepublish": "cp ../target/tutorial2-1.0-SNAPSHOT.jar  tutorial2-1.0-SNAPSHOT.jar && npm run compile"
+"vscode:prepublish": "cp ../target/tutorial2-0.0.1-SNAPSHOT.jar  tutorial2-0.0.1-SNAPSHOT.jar && npm run compile"
 ~~~
 If you don't have `cp`, simply copy the Jar file into the vscode folder and change the script to:
 ~~~
