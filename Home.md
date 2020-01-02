@@ -2,7 +2,7 @@
 
 ## - Read about the [MagpieBridge System](https://github.com/MagpieBridge/MagpieBridge/wiki/The-MagpieBridge-System) and its [workflow](https://github.com/MagpieBridge/MagpieBridge/wiki/The-MagpieBridge-Workflow). 
 ## - Start with the tutorials
-- [Tutorial 1. Create your first project with MagpieBridge for soot based analysis](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-1.-Create-your-first-project-with-MagpieBridge-for-soot-based-analysis).
+- [Tutorial 1. Create your first project with MagpieBridge for soot based analysis](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-1.-Create-your-first-project-with-MagpieBridge-for-soot-based-analysis):star2:**UPDATED**:star2: 
 - [Tutorial 2. Display any results in IDEs with MagpieBridge
 ](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-2.-Display-any-results-in-IDEs-with-MagpieBridge) 
 :star2:**NEW**:star2: 
