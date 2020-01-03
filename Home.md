@@ -6,5 +6,6 @@
 - [Tutorial 2. Display any results in IDEs with MagpieBridge
 ](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-2.-Display-any-results-in-IDEs-with-MagpieBridge) 
 :star2:**NEW**:star2: 
+- [Tutorial 3. How to install a GitHub Maven package](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-3.-How-To-Install-a-GitHub-Maven-Package)
 
 
