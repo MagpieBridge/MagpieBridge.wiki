@@ -20,7 +20,7 @@ Please check out the following projects:
 2. Add MagpieBridge and Gson into the pom.xml of your project (see [here](https://github.com/MagpieBridge/Tutorial2/blob/master/pom.xml)).
 
 3. Create a mainClass called [TutorialMain.java](https://github.com/MagpieBridge/Tutorial2/blob/master/src/main/java/TutorialMain.java) in your project and add `maven-shade-plugin` to the pom.xml and speicify the mainClass under configuration (see [here](https://github.com/MagpieBridge/Tutorial2/blob/master/pom.xml)). This is used to create a JAR file containing every dependency you need for running your language server. 
-~~~
+~~~xml
 ...
 <plugin>
   <groupId>org.apache.maven.plugins</groupId>
@@ -48,7 +48,7 @@ Please check out the following projects:
 4.  Set up MagpieServer in the main method of TutorialMain.java
 
    
-~~~
+~~~java
         // initialize a MagpieServer with default configuration. 
         ServerConfiguration defaultConfig = new ServerConfiguration();
 	MagpieServer server = new MagpieServer(defaultConfig);
@@ -72,7 +72,7 @@ Please check out the following projects:
 ~~~
 
 5. Create [MyDummyAnalysis.java](https://github.com/MagpieBridge/Tutorial2/blob/master/src/main/java/MyDummyAnalysis.java) which implements the ServerAnalysis interface.
-~~~
+~~~java
 public class MyDummyAnalysis implements ServerAnalysis{
 
 	@Override
@@ -94,7 +94,7 @@ Meaning of the parameters:
  - `rerun`: the flag to indicate if the analysis should be reran. 
 
 6. In [MyDummyAnalysis.java](https://github.com/MagpieBridge/Tutorial2/blob/master/src/main/java/MyDummyAnalysis.java), create a method `runAnalysisOnSelectedFiles` which returns a set of `AnalysisResult`. This method should look every opened source file and check if there is a result reading from a prepared JSON file available for this source file. In this project, the [prepared JSON file](https://github.com/MagpieBridge/Tutorial2/blob/master/vscode/preparedResults.json) contains the following result for Example.java:
-~~~
+~~~json
 {   
     "results":[
         {
@@ -112,7 +112,7 @@ Meaning of the parameters:
 All above information can be used for implementing the `ÀnalysisResult` interface. 
 
 7. Call `runAnalysisOnSelectedFiles` and consumes the results in the method `analyze` in [MyDummyAnalysis.java](https://github.com/MagpieBridge/Tutorial2/blob/master/src/main/java/MyDummyAnalysis.java)
-~~~
+~~~java
 @Override
 public void analyze(Collection<? extends Module> files, MagpieServer server, boolean rerun) {
 	if (rerun) {
@@ -133,7 +133,7 @@ public void analyze(Collection<? extends Module> files, MagpieServer server, boo
 - Copy the [vscode](https://github.com/MagpieBridge/Tutorial2/tree/master/vscode) folder into the project root.
 - Server configuration:  Instead of calling `server.launchOnStdio()` in the main method, calling the static method `MagpieServer.launchOnSocketPort>(5007, () -> createServer(preparedFile))`
 - We can extract our server creation and configuration into a new method `createServer(String preparedFile)`. This will create a new server instance every time a new client connects through the socket communication
-~~~
+~~~java
  private static MagpieServer createServer(String preparedFile) {
     // set up configuration for MagpieServer
     ServerConfiguration defaultConfig = new ServerConfiguration();
@@ -154,7 +154,7 @@ public void analyze(Collection<? extends Module> files, MagpieServer server, boo
 ~~~
 
 - Client configuration(VS Code): Define communication via socket in `extension.ts` with the same port 5007
-~~~
+~~~javascript
  let serverOptions = () => {
 		const socket = net.connect({ port: 5007 })
 		const result: StreamInfo = {
@@ -171,18 +171,18 @@ public void analyze(Collection<? extends Module> files, MagpieServer server, boo
 ~~~
 - build jar file with `mvn install`
 - make sure you can call the command `cp` (copy) in your machine, since in [package.json](https://github.com/MagpieBridge/Tutorial2/blob/master/vscode/package.json), the following script is used before compile the vscode extension: 
-~~~
+~~~sh
 "vscode:prepublish": "cp ../target/tutorial2-0.0.1-SNAPSHOT.jar  tutorial2-0.0.1-SNAPSHOT.jar && npm run compile"
 ~~~
 If you don't have `cp`, simply copy the Jar file into the vscode folder and change the script to:
-~~~
+~~~sh
 "vscode:prepublish": "npm run compile"
 ~~~
 - in vscode folder run:
-~~~
-        - npm install (if the first time)
-        - npm install -g vsce (if the first time)
-        - vsce package (this will create vscode extension under vscode directory)
+~~~sh
+        - npm install #(if the first time)
+        - npm install -g vsce #(if the first time)
+        - vsce package #(this will create vscode extension under vscode directory)
 ~~~
 - Start TutorialMain at first with argument "vscode/preparedResults.json" in your preferred editor. 
 - Debug and run the extension in VS Code. This will open a new vs code instance with the extension installed. In this instance, open the DemoProject. Open the Example.java file.  
