@@ -5,7 +5,7 @@ The tutorial project can be found on [`https://github.com/MagpieBridge/Tutorial1
 1. Create an empty maven project
 2. Add dependencies ([MagpieBridge](https://github.com/MagpieBridge/MagpieBridge), [IRConverter](https://github.com/MagpieBridge/IRConverter) and [Soot](https://github.com/Sable/soot)) as specified in this [pom.xml](https://github.com/MagpieBridge/Tutorial1/blob/master/pom.xml)
 3. Create a main class [``HelloWorld.java``](https://github.com/MagpieBridge/Tutorial1/blob/master/src/main/java/HelloWorld.java) which creates an instance of `magpiebridge.core.MagpieServer`. The main method should look like this. It adds a `magpiebridge.projectservice.java.JavaProjectService` and a `SimpleServerAnalysis` to the server. `JavaProjectService` is used for resolving source code path and library code path of a Java project. 
-~~~
+~~~java
     MagpieServer server = new MagpieServer(new ServerConfiguration());
     String language = "java";
     IProjectService javaProjectService = new JavaProjectService();
@@ -18,7 +18,7 @@ The tutorial project can be found on [`https://github.com/MagpieBridge/Tutorial1
 
 4. Create a class [`SimpleTransformer.java`](https://github.com/MagpieBridge/Tutorial1/blob/master/src/main/java/SimpleTransformer.java) which performs a very simple intra-procedural [Taint Analysis](https://github.com/MagpieBridge/Tutorial1/blob/master/src/main/java/TaintAnalysis.java) using soot. 
 The results of the analysis must implement `magpiebridge.core.AnalysisResult`, see [`Result.java`](https://github.com/MagpieBridge/Tutorial1/blob/master/src/main/java/Result.java). The source code position from wala is preserved in each corresponding Jimple Unit in form of Tag. Use the following lines to get the source code position of a Jimple Unit (see usage in [`TaintAnalyis.java`](https://github.com/MagpieBridge/Tutorial1/blob/master/src/main/java/TaintAnalysis.java)).
-~~~ 
+~~~java
     Unit n = ...;
     StmtPositionInfoTag tag = (StmtPositionInfoTag) n.getTag("StmtPositionInfoTag");
     Position stmtPos = tag.getStmtPositionInfo().getStmtPosition();
@@ -27,14 +27,14 @@ You can also get precise operand position with `tag.getStmtPositionInfo().getOpe
 
 5. Create a class [`SimpleServerAnalysis.java`](https://github.com/MagpieBridge/Tutorial1/blob/master/src/main/java/SimpleServerAnalysis.java) which implements `magpiebridge.core.ServerAnalysis`.
 Use the [IRConverter](https://github.com/MagpieBridge/IRConverter) to parse java source code with wala and load application classes into the soot Scene.
-~~~
+~~~java
     WalaToSootIRConverter converter = new WalaToSootIRConverter(srcPath, libPath, null);
     converter.convert();
 ~~~
 If you don't need very precise source code position, you can also just use soot to load all classes (bytecode). However, then you can only get line numbers. 
 
 6. In `SimpleServerAnalysis.java`, add a `SimpleTransformer` instance to the corresponding soot pack "jtp", for inter-procedural analysis add it to "wjtp". Run the corresponding soot packs. 
-~~~
+~~~java
     Transform transform = new Transform("jtp.analysis", t);
     PackManager.v().getPack("jtp").add(transform);
     PackManager.v().runBodyPacks();
@@ -67,7 +67,7 @@ If you don't need very precise source code position, you can also just use soot 
 
 13. Run the server in Visual Studio Code you need configuration files in the [vscode directory](https://github.com/MagpieBridge/Tutorial1/tree/master/vscode)
 - compile and install Visual Studio Code extension from terminal:
-~~~
+~~~sh
 cd PATH\\TO\\vscode
 npm install
 npm install -g vsce
