@@ -6,7 +6,7 @@ We use [MapgieBridge](https://github.com/MagpieBridge/MagpieBridge) as example:
   <dependency>
     <groupId>magpiebridge</groupId>
     <artifactId>magpiebridge</artifactId>
-    <version>0.0.6</version>
+    <version>0.0.7</version>
   </dependency>
 </dependencies>
 ~~~
