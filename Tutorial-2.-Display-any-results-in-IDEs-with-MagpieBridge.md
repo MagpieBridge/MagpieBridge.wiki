@@ -21,23 +21,28 @@ Please check out the following projects:
 
 3. Create a mainClass called [TutorialMain.java](https://github.com/MagpieBridge/Tutorial2/blob/master/src/main/java/TutorialMain.java) in your project and add `maven-shade-plugin` to the pom.xml and speicify the mainClass under configuration (see [here](https://github.com/MagpieBridge/Tutorial2/blob/master/pom.xml)). This is used to create a JAR file containing every dependency you need for running your language server. 
 ~~~
+...
 <plugin>
-	<groupId>org.apache.maven.plugins</groupId>
-	<artifactId>maven-shade-plugin</artifactId>
-	<version>2.3</version>
-	<executions>
-		<execution>
-		    <phase>package</phase>
-			<goals>
-				<goal>shade</goal>
-			</goals>
-				<configuration>
-					...
-						    <mainClass>TutorialMain</mainClass>
-						</transformer>
-					</transformers>
-....
+  <groupId>org.apache.maven.plugins</groupId>
+  <artifactId>maven-shade-plugin</artifactId>
+  <version>2.3</version>
+  <executions>
+    <execution>
+      <phase>package</phase>
+      <goals>
+        <goal>shade</goal>
+      </goals>
+      <configuration>
+        <transformers>
+          <transformer>
+            <mainClass>TutorialMain</mainClass>
+          </transformer>
+        </transformers>
+      </configuration>
+    </execution>
+  </executions>
 </plugin>
+...
 ~~~
 
 4.  Set up MagpieServer in the main method of TutorialMain.java
@@ -64,9 +69,6 @@ Please check out the following projects:
 	//launch the server, here we choose stand I/O. 
         //Note later don't use System.out to print text messages to console, it will block the channel.  
 	server.launchOnStdio();
-	
-	//for debugging 
-	//server.launchOnSocketPort(5007);
 ~~~
 
 5. Create [MyDummyAnalysis.java](https://github.com/MagpieBridge/Tutorial2/blob/master/src/main/java/MyDummyAnalysis.java) which implements the ServerAnalysis interface.
@@ -129,7 +131,28 @@ public void analyze(Collection<? extends Module> files, MagpieServer server, boo
 
 ## Debugging it in VS Code. 
 - Copy the [vscode](https://github.com/MagpieBridge/Tutorial2/tree/master/vscode) folder into the project root.
-- Server configuration:  Instead of calling `server.launchOnStdio()` in the main method, calling `server.launchOnSocketPort>(5007)`
+- Server configuration:  Instead of calling `server.launchOnStdio()` in the main method, calling `server.launchOnSocketPort>(5007, () -> createServer(preparedFile))`
+- We can extract our server creation and configuration into a new method `createServer(String preparedFile)`. This will create a new server instance every time a new client connects through the socket communication
+~~~
+ private static MagpieServer createServer(String preparedFile) {
+    // set up configuration for MagpieServer
+    ServerConfiguration defaultConfig = new ServerConfiguration();
+    MagpieServer server = new MagpieServer(defaultConfig);
+    // define which language you consider and add a project service for this
+    // language
+    String language = "java";
+    IProjectService javaProjectService = new JavaProjectService();
+
+    // add your customized analysis to the MagpieServer
+    ServerAnalysis myAnalysis = new MyDummyAnalysis(preparedFile);
+    server.addProjectService(language, javaProjectService);
+
+    Either<ServerAnalysis, ToolAnalysis> analysis = Either.forLeft(myAnalysis);
+    server.addAnalysis(analysis, language);
+    return server;
+  }
+~~~
+
 - Client configuration(VS Code): Define communication via socket in `extension.ts` with the same port 5007
 ~~~
  let serverOptions = () => {
