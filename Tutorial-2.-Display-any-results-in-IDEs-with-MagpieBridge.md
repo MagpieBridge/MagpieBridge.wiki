@@ -131,7 +131,7 @@ public void analyze(Collection<? extends Module> files, MagpieServer server, boo
 
 ## Debugging it in VS Code. 
 - Copy the [vscode](https://github.com/MagpieBridge/Tutorial2/tree/master/vscode) folder into the project root.
-- Server configuration:  Instead of calling `server.launchOnStdio()` in the main method, calling `server.launchOnSocketPort>(5007, () -> createServer(preparedFile))`
+- Server configuration:  Instead of calling `server.launchOnStdio()` in the main method, calling the static method `MagpieServer.launchOnSocketPort>(5007, () -> createServer(preparedFile))`
 - We can extract our server creation and configuration into a new method `createServer(String preparedFile)`. This will create a new server instance every time a new client connects through the socket communication
 ~~~
  private static MagpieServer createServer(String preparedFile) {
