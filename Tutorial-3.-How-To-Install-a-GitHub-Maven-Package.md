@@ -1,7 +1,7 @@
 We use [MapgieBridge](https://github.com/MagpieBridge/MagpieBridge) as example:
 
 1. [Here](https://github.com/MagpieBridge/MagpieBridge/packages/62902) you can find all MagpieBridge github packages, add one version as dependency to your `pom.xml` file
-~~~
+~~~xml
 <dependencies>
   <dependency>
     <groupId>magpiebridge</groupId>
@@ -11,7 +11,7 @@ We use [MapgieBridge](https://github.com/MagpieBridge/MagpieBridge) as example:
 </dependencies>
 ~~~
 2. Add the github repository to your `pom.xml` file. This tells maven where to find the MagpieBridge dependency. 
-~~~
+~~~xml
 <repositories>
   <repository>
     <id>github</id>
@@ -23,7 +23,7 @@ We use [MapgieBridge](https://github.com/MagpieBridge/MagpieBridge) as example:
 
 3. Configure authentication for github in your [`settings.xml`](https://maven.apache.org/settings.html) for maven by adding the following lines.
 
-~~~
+~~~xml
 <servers>
   <server>
   <id>github</id>
