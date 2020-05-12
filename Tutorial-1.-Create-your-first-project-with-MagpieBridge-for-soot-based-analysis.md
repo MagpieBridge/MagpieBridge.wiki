@@ -3,7 +3,7 @@ In this tutorial we show you how to integrate a soot-based analysis into IDEs wi
 The tutorial project can be found on [`https://github.com/MagpieBridge/Tutorial1.git`](https://github.com/MagpieBridge/Tutorial1)
 
 1. Create an empty maven project
-2. Add dependencies ([MagpieBridge](https://github.com/MagpieBridge/MagpieBridge), [IRConverter](https://github.com/MagpieBridge/IRConverter) and [Soot](https://github.com/Sable/soot)) as specified in this [pom.xml](https://github.com/MagpieBridge/Tutorial1/blob/master/pom.xml)
+2. Add dependencies ([MagpieBridge](https://github.com/MagpieBridge/MagpieBridge), [IRConverter](https://github.com/MagpieBridge/IRConverter) and [Soot](https://github.com/Sable/soot)) as specified in this [pom.xml](https://github.com/MagpieBridge/Tutorial1/blob/master/pom.xml). Note: MagpieBridge is deployed as GitHub Maven Packages, so make sure you read [this instruction](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-3.-How-To-Install-a-GitHub-Maven-Package) at first. 
 3. Create a main class [``HelloWorld.java``](https://github.com/MagpieBridge/Tutorial1/blob/master/src/main/java/HelloWorld.java) which creates an instance of `magpiebridge.core.MagpieServer`. The main method should look like this. It adds a `magpiebridge.projectservice.java.JavaProjectService` and a `SimpleServerAnalysis` to the server. `JavaProjectService` is used for resolving source code path and library code path of a Java project. 
 ~~~java
     MagpieServer server = new MagpieServer(new ServerConfiguration());
