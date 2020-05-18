@@ -82,7 +82,7 @@ public void configure(List<ConfigurationOption> configuration) {
 ...
 }
 ```
-3. Once the user configures the options in the HTML page and clicks the `Submitt Configuration` button, the method `configure(List<ConfigurationOption> configuration)` will be called automatically (see code above). The parameter `configuration` contains the options configured by the user in the HMTL page and should be used to configure the analysis. 
+3. Once the user configures the options in the HTML page and clicks the `Submitt Configuration` button, the method `configure(List<ConfigurationOption> configuration)` (see code above) will be called automatically by the `MagpieServer`. The parameter `configuration` contains the options configured by the user in the HMTL page and should be used to configure the analysis. 
 
 ## 3. Configure code actions attached to diagnostics
 Please read [Tutorial 8](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-8.-Supported-Code-Actions-Related-To-A-Diagnostic).
