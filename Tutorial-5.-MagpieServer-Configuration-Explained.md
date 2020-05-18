@@ -78,6 +78,9 @@ public void configure(List<ConfigurationOption> configuration) {
         // use the options to configure the analysis.     
     } 
 }
+
+...
+}
 ```
 3. Once the user configures the options in the HTML page and clicks the `Submitt Configuration` button, the method `configure(List<ConfigurationOption> configuration)` will be called automatically (see code above). The parameter `configuration` contains the options configured by the user in the HMTL page and should be used to configure the analysis. 
 
