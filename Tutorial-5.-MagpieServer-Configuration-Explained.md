@@ -1,5 +1,6 @@
-The class `ServerConfiguration` allows user to configure the timing when `MagpieServer` should run registered analysis. 
+**For this tutorial, please use the [latest release](https://github.com/MagpieBridge/MagpieBridge/packages/62902) of MagpieBridge.** 
 
+The class `ServerConfiguration` allows user to configure the timing when `MagpieServer` should run registered analysis. 
 ## 1. Configure when analysis should be triggered
 The `MagpieServer` allows multiple ways when analysis should be triggered based on user actions in the clients (IDE/Editors). The user actions are based on what the language server protocol supports. 
 - `doAnalysisByOpen`: analysis will be triggered when the user opens a source file for the first time in a project. This is by default **true**. To turn it off, use the following code.
