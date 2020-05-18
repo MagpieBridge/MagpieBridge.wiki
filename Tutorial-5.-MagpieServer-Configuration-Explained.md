@@ -1,6 +1,7 @@
 **For this tutorial, please use the [latest release](https://github.com/MagpieBridge/MagpieBridge/packages/62902) of MagpieBridge.** 
 
-The class `ServerConfiguration` allows user to configure the timing when `MagpieServer` should run registered analysis. 
+The class [`ServerConfiguration`](https://github.com/MagpieBridge/MagpieBridge/blob/develop/src/main/java/magpiebridge/core/ServerConfiguration.java) allows user to customize the `MagpieServer` such as configuring the timing when `MagpieServer` should run registered analyses, which code actions should be attached to diagnostics reported by analyses, which LSP tracer `MagpieServer` should use etc. In this tutorial, you will learn about these configuration options.
+
 ## 1. Configure when analysis should be triggered
 The `MagpieServer` allows multiple ways when analysis should be triggered based on user actions in the clients (IDE/Editors). The user actions are based on what the language server protocol supports. 
 - `doAnalysisByOpen`: analysis will be triggered when the user opens a source file for the first time in a project. This is by default **true**. To turn it off, use the following code.
@@ -23,7 +24,9 @@ The `MagpieServer` allows multiple ways when analysis should be triggered based 
 ```
  
 ## 2. Configure the configuration and controller page 
-Above you have learned that `MagpieServer` automatically runs the analysis based on user actions. However, sometimes we would like to allow the user to control when the analysis should be started. Even more, we would like to let the user to configure the analysis by herself. MagpieBridge leverages the fact that every computer should have a browser nowadays and generates a HMTL page which allows the user to configure and interact with the anaylsis. An example page for a Tool A is shown as follows. Tool A has 5 configuration options and it should allows user to configure them and control when Tool A should be ran. 
+Above you have learned that `MagpieServer` automatically runs the analysis based on user actions. However, sometimes we would like to allow the user to control when the analysis should be started. Even more, we would like to let the user to configure the analysis by herself. However, this cannot be achieved by only using the language server protocol, because it doesn't allow to change the look of clients (e.g. add a button, add a wizard). 
+
+MagpieBridge decouples this desire from the language server protocol and leverages the fact that every computer should have a browser nowadays and generates a HMTL page which allows the user to configure and interact with the anaylsis. An example page for a Tool A is shown as follows. Tool A has 5 configuration options and it should allows user to configure them and control when Tool A should be ran. 
 ![configurationPage](https://github.com/MagpieBridge/MagpieBridge/blob/develop/doc/configurationPage.PNG)
 To achieve this goal, do the following steps:
 1. Configure MapgieServer to start the HTML page after initialization. The HTMP page is opened in your browser once the `MapgieServer` is started.  Since `Run Analysis` action is often used by analyses, `MagpieBridge` can add such action for the analysis automatically by just turning on a server configuration.  
@@ -39,17 +42,17 @@ To achieve this goal, do the following steps:
  MagpieServer server = new MagpieServer(config);
 ```
 2. Define the configuration option and actions by overriding the methods `getConfigurationOptions` and `getConfiguredActions`of the interface `Analysis`. Two classes are involved here: [`ConfigurationOption`](https://github.com/MagpieBridge/MagpieBridge/blob/develop/src/main/java/magpiebridge/core/analysis/configuration/ConfigurationOption.java) and [`ConfigurationAction`](https://github.com/MagpieBridge/MagpieBridge/blob/develop/src/main/java/magpiebridge/core/analysis/configuration/ConfigurationAction.java). Currently two kinds of `ConfigurationOption` are supported: checkbox (if the option value is boolean, e.g option 1) and text (if the option has an argument, e.g. option 3). `ConfigurationAction` is used to define a click event on an action button in the HTML page MagpieBridge generates and it contains a runnable task. Since in step 1 we already configured `MagpieServer` to generate `Run Analysis` action, we leave the list of  `ConfigurationAction` empty. However, you can certainly define any task you would like to offer to the user.  
-
-The `MapgieServer` **automatically generates the HTML page** based on the values it gets from the implemented methods `getConfigurationOptions` and `getConfiguredActions`. The HTMP page is oeonce the `MapgieServer` is started. 
+The `MapgieServer` **automatically generates the HTML page** based on the values it gets from the implemented methods `getConfigurationOptions` and `getConfiguredActions`. 
 
 ```java
 class ToolA implements ToolAnalysis{
 //ToolAnalysis is the interface for integrating CLI tools with MagpieBridge and a sub-interface of Analysis.
+//You can also implements the interface ServerAnalysis 
 
 @Override
 public List<ConfigurationOption> getConfigurationOptions() { 
   List<ConfigurationOption> options= new ArrayList<>();
-  // set option1 by default to true.
+  // set option 1 by default to true.
   ConfigurationOption o1 = new ConfigurationOption("option 1", OptionType.checkbox, "true"); 
   ConfigurationOption o2 = new ConfigurationOption("option 2", OptionType.checkbox);
   ConfigurationOption o4 = new ConfigurationOption("suboption 4", OptionType.checkbox);
@@ -65,7 +68,7 @@ public List<ConfigurationOption> getConfigurationOptions() {
 
 @Override
 public List<ConfigurationAction> getConfiguredActions() {
-    // We leave it empty, since MagpieServer adds run analysis button for us with the configuration in Step 1.
+    // We leave it empty, since MagpieServer adds Run Analysis button for us with the configuration in Step 1.
     return Collections.emptyList();
 }
 
@@ -76,7 +79,7 @@ public void configure(List<ConfigurationOption> configuration) {
     } 
 }
 ```
-3. Once the user configure the options in the HTML page and click the `Submitt Configuration` button, the method `configure(List<ConfigurationOption> configuration)` will be called automatically (see code above). The parameter configuration contains the options configured by the user and should be used to configure the analysis. 
+3. Once the user configures the options in the HTML page and clicks the `Submitt Configuration` button, the method `configure(List<ConfigurationOption> configuration)` will be called automatically (see code above). The parameter `configuration` contains the options configured by the user in the HMTL page and should be used to configure the analysis. 
 
 ## 3. Configure code actions attached to diagnostics
 Todo
