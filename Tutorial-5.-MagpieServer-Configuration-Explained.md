@@ -85,6 +85,6 @@ public void configure(List<ConfigurationOption> configuration) {
 3. Once the user configures the options in the HTML page and clicks the `Submitt Configuration` button, the method `configure(List<ConfigurationOption> configuration)` will be called automatically (see code above). The parameter `configuration` contains the options configured by the user in the HMTL page and should be used to configure the analysis. 
 
 ## 3. Configure code actions attached to diagnostics
-Todo
+Please read [Tutorial 8](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-8.-Supported-Code-Actions-Related-To-A-Diagnostic).
 ## 4. Configure LSP Message Tracer
-Please read [Tutorial 4](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-4.-Set-up-logger-and-tracer)
+Please read [Tutorial 4](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-4.-Set-up-logger-and-tracer).
