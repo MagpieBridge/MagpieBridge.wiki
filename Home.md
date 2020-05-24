@@ -11,4 +11,5 @@
 - [Tutorial 5. MagpieServer Configuration Explained](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-5.-MagpieServer-Configuration-Explained) :star2:**NEW**:star2: 
 - [Tutorial 6. Integrate CLI Tools into IDEs with MagpieBride](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-6.-Integrate-CLI-Tool-into-IDEs-with-MagpieBridge) (COMING SOON)
 - [Tutorial 7. Supported IDE Features Explained](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-7.-Supported-IDE-Features-Explained) (COMING SOON)
+- [Tutorial 11. Configure different IDEs to use your MagpieBridge-based server](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-11.-Configure-different-IDEs-to-use-your-MagpieBridge-based-server) 
 
