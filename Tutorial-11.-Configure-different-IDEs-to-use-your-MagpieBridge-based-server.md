@@ -39,7 +39,7 @@ The following lines launches the YOUR_SERVER.jar for analysing Java code with Ja
 }
 ```
 An example for `LSP.sublime-settings` file can be seen from [here](https://github.com/MagpieBridge/CryptoLSPDemo/blob/master/doc/LSP.sublime-settings).
-- Restart Sublime Text.
+- Restart Sublime Text and open a project to test.
 
 ## Emacs
 Make sure you have installed [Emacs](https://www.gnu.org/software/emacs/download.html). Tested version for this tutorial is GNU Emacs 26.3.
