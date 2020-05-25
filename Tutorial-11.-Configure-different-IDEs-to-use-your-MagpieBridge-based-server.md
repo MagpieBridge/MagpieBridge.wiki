@@ -19,6 +19,12 @@ You should have build a VS Code extension file such as `YOUR_SERVER.vsix` which 
    - Open `Eclipse >> Window >> Preferences >> Language Servers`
    - Click `add >> Text >> X Source File >> Program >> RunMagpieServer >> OK` 
 
+## IntelliJ/Android Studio
+- Install the [IntelliJLSP](https://github.com/MagpieBridge/IntelliJLSP) plugin by following the instructions in README.md. 
+- Configure the server as shown in the following screenshot.
+![IntelliJ Configuration](https://github.com/MagpieBridge/MagpieBridge/blob/develop/doc/intelliJ2.PNG)
+
+
 ## Sublime Text
 Tested version for this tutorial is Sublime Text 3.2.1.
 - Install LSP support for Sulbime Text: open the command palette by selecting `Preferences >> Package Control` and type `Install Package`, then select `LSP`.
