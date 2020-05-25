@@ -8,8 +8,8 @@
 ](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-2.-Display-any-results-in-IDEs-with-MagpieBridge) 
 - [Tutorial 3. How to install a GitHub Maven package](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-3.-How-To-Install-a-GitHub-Maven-Package)
 - [Tutorial 4. Set up logger and tracer](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-4.-Set-up-logger-and-tracer)  
-- [Tutorial 5. MagpieServer Configuration Explained](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-5.-MagpieServer-Configuration-Explained) :star2:**NEW**:star2: 
-- [Tutorial 6. Integrate CLI Tools into IDEs with MagpieBride](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-6.-Integrate-CLI-Tool-into-IDEs-with-MagpieBridge) (COMING SOON)
+- [Tutorial 5. MagpieServer Configuration Explained](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-5.-MagpieServer-Configuration-Explained)
+- [Tutorial 6. Integrate CLI Tools into IDEs with MagpieBride](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-6.-Integrate-CLI-Tool-into-IDEs-with-MagpieBridge) 
 - [Tutorial 7. Supported IDE Features Explained](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-7.-Supported-IDE-Features-Explained) (COMING SOON)
 - Tutorial 8(COMING SOON)
 - Tutorial 9(COMING SOON)
