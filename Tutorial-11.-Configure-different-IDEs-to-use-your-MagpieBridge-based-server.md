@@ -10,6 +10,7 @@ You should have build a VS Code extension file such as `YOUR_SERVER.vsix` which 
 - Select `VS Code >> View >> Problems` to see the errors reported by your server.
 
 ## Eclipse 
+Tested version for this tutorial is Eclipse Photon Release 4.8.0
 - Install lsp4e - http://download.eclipse.org/lsp4e/releases/latest/ in Eclipse
 - Create new External Tools Configuration in `Èclipse >> Run >> External Tools >> External Tools Configuration`as in the following screenshot with the name `RunMagpieServer`
    - Set up `Main >> Location`: `PATH/TO/JAVA8JDK/bin/java`
