@@ -11,3 +11,4 @@
 - [Tutorial 8. Supported Code Actions Related To A Diagnostic](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-8.-Supported-Code-Actions-Related-To-A-Diagnostic)
 - [Tutorial 9. Different Analysis Types Explained](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-9.-Different-Analysis-Types-Explained)
 - [Tutorial 10. ProjectService Explained](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-10.-ProjectService-Explained)
+- [Tutorial 11. Configure different IDEs to use your MagpieBridge-based server](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-11.-Configure-different-IDEs-to-use-your-MagpieBridge-based-server)
