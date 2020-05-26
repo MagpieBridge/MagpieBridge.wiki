@@ -1,6 +1,6 @@
 This tutorial shows how to configure your MagpieBridge-based server for different IDEs. 
 When you use MagpieBridge, the server you built is usually a jar file. Let's call it `YOUR_SERVER.jar`. 
-The command to launch the server is simply `java -jar YOUR_SERVER.jar`. Surely YOUR_SERVER.jar can be followed by arguments if there is any. 
+The command to launch the server is simply `java -jar YOUR_SERVER.jar`. Surely `YOUR_SERVER.jar` can be followed by arguments if there is any. 
 
 ## VS Code 
 Tested version for this tutorial is VS Code 1.33.1.
