@@ -4,7 +4,7 @@ The command to launch the server is simply `java -jar YOUR_SERVER.jar`. Surely `
 
 ## VS Code 
 Tested version for this tutorial is VS Code 1.33.1.
-You should have build a VS Code extension file such as `YOUR_SERVER.vsix` which is a wrapper of the `YOUR_SERVER.jar` file. Read [this tutorial](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-2.-Display-any-results-in-IDEs-with-MagpieBridge) to understand how to build such an extension. 
+You should have built a VS Code extension file such as `YOUR_SERVER.vsix` which is a wrapper of the `YOUR_SERVER.jar` file. Read [this tutorial](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-2.-Display-any-results-in-IDEs-with-MagpieBridge) to understand how to build such an extension. 
 - Select in VS Code `Extensions >> Install from VSIX...` and choose `YOUR_SERVER.vsix` to install the extension.
 - Restart VS Code and open a project to test. 
 - Select `VS Code >> View >> Problems` to see the errors reported by your server.
