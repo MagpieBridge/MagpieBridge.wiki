@@ -1,4 +1,4 @@
-The Idead behind a `ProjectService` is to provide a reusable service that provides frequently used methods for a certain project type. Typically a `ProjectService` provides these services for a specific language. 
+The idea behind a `ProjectService` is to provide a reusable service that provides frequently used methods for a certain project type. Typically a `ProjectService` provides these services for a specific language. 
 
 Currently MagpieBridge already provides an [AndroidProjectService](/MagpieBridge/MagpieBridge/blob/develop/src/main/java/magpiebridge/projectservice/java/AndroidProjectService.java) and a [JavaProjectService](/MagpieBridge/MagpieBridge/blob/develop/src/main/java/magpiebridge/projectservice/java/JavaProjectService.java) that can automatically determine the ProjectType (Maven, Gradle, Bazel, EclipseJava) by searching and processing the configuration files for these types of projects. Furthermore, it can determine the classPath and libraryPath that are determined by the project type and the dependencies defined in the configuration files (e.g. `pom.xml`, `build.gradle`, `.classpath`).
 
