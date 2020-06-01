@@ -26,7 +26,12 @@ The `MagpieServer` allows multiple ways when analysis should be triggered based 
 ## 2. Configure the configuration and controller page 
 Above you have learned that `MagpieServer` automatically runs the analysis based on user actions. However, sometimes we would like to allow the user to control when the analysis should be started. Even more, we would like to let the user to configure the analysis by herself. However, this cannot be achieved by only using the language server protocol, because it doesn't allow to change the look of clients (e.g. add a button, add a wizard). 
 
-MagpieBridge decouples this desire from the language server protocol and leverages the fact that every computer should have a browser nowadays and generates a HMTL page which allows the user to configure and interact with the anaylsis. An example page for a Tool A is shown as follows. Tool A has 5 configuration options and it should allows user to configure them and control when Tool A should be ran. 
+MagpieBridge decouples this desire from the language server protocol and leverages the fact that every computer should have a browser nowadays and generates a HMTL page which allows the user to configure and interact with the anaylsis. The workflow is explained in the following video.
+
+[![UserControl](https://img.youtube.com/vi/h-ShGKY7N1I/0.jpg)](http://www.youtube.com/watch?v=h-ShGKY7N1I)
+
+Let's continue the tutorial with a concrete example. 
+An example page for a Tool A is shown as follows. Tool A has 5 configuration options and it should allows user to configure them and control when Tool A should be ran. 
 ![configurationPage](https://github.com/MagpieBridge/MagpieBridge/blob/develop/doc/configurationPage.PNG)
 To achieve this goal, do the following steps:
 1. Configure MapgieServer to start the HTML page after initialization. The HTMP page is opened in your browser once the `MapgieServer` is started.  Since `Run Analysis` action is often used by analyses, `MagpieBridge` can add such action for the analysis automatically by just turning on a server configuration.  
