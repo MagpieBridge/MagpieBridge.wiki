@@ -6,4 +6,5 @@ MagpieBridge needs to support various analysis tools that were built on top of d
 However, MapgieBridge **is not limited ** for analyses which are designed for Java applications. 
 WALA has also Python and JavaScript front ends. Thus, any WALA-based analysis for Python and JavaScript can be integrated into IDEs and editors with MagpieBridge. 
 Moreover, MagpieBridge has been designed in a general way such that **any** analysis which has a command line interface and outputs analysis results with source code information can use MagpieBridge for IDE integration. 
+
 [Here](https://github.com/MagpieBridge/InferIDE) is an example of integrating the command line tool Facebook Infer with MagpieBridge. 
