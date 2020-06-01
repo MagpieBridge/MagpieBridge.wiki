@@ -1,6 +1,6 @@
 # Welcome to the MagpieBridge wiki!
 
-## - Read about the [MagpieBridge System](https://github.com/MagpieBridge/MagpieBridge/wiki/The-MagpieBridge-System) and its [workflow](https://github.com/MagpieBridge/MagpieBridge/wiki/The-MagpieBridge-Workflow). 
+## - Read about the [MagpieBridge System](https://github.com/MagpieBridge/MagpieBridge/wiki/The-MagpieBridge-System) and its [Workflow](https://github.com/MagpieBridge/MagpieBridge/wiki/The-MagpieBridge-Workflow). 
 ## - Start with the tutorials
 **Note:** MagpieBridge is deployed as GitHub Maven Packages. To let Maven download it automatically, please read Tutorial 3 at first.
 - [Tutorial 1. Create your first project with MagpieBridge for soot based analysis](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-1.-Create-your-first-project-with-MagpieBridge-for-soot-based-analysis) 
