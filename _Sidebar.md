@@ -1,6 +1,6 @@
 - [Home](https://github.com/MagpieBridge/MagpieBridge/wiki)
 - [The MagpieBridge System](https://github.com/MagpieBridge/MagpieBridge/wiki/The-MagpieBridge-System)
-- [The MagpieBridge Workflow](https://github.com/MagpieBridge/MagpieBridge/wiki/The-MagpieBridge-System)
+- [The MagpieBridge Workflow](https://github.com/MagpieBridge/MagpieBridge/wiki/The-MagpieBridge-Workflow)
 - [Tutorial 1. Create your first project with MagpieBridge for soot based analysis](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-1.-Create-your-first-project-with-MagpieBridge-for-soot-based-analysis)
 - [Tutorial 2. Display any results in IDEs with MagpieBridge](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-2.-Display-any-results-in-IDEs-with-MagpieBridge)
 - [Tutorial 3. How To Install a GitHub Maven Package](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-3.-How-To-Install-a-GitHub-Maven-Package)
