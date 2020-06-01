@@ -24,7 +24,7 @@ The `MagpieServer` allows multiple ways when analysis should be triggered based 
 ```
  
 ## 2. Configure the configuration and controller page 
-Above you have learned that `MagpieServer` automatically runs the analysis based on user actions. However, sometimes we would like to allow the user to control when the analysis should be started. Even more, we would like to let the user to configure the analysis by herself. However, this cannot be achieved by only using the language server protocol, because it doesn't allow to change the look of clients (e.g. add a button, add a wizard). 
+Above you have learned that `MagpieServer` automatically runs the analysis based on user actions. However, sometimes we would like to allow the user to control when the analysis should be started. Even more, we would like to let the user to configure the analysis by herself. However, this cannot be achieved by only using the language server protocol, because it doesn't allow to change the look of clients (e.g. add a button, add a widget). 
 
 MagpieBridge decouples this desire from the language server protocol and leverages the fact that every computer should have a browser nowadays and generates a HMTL page which allows the user to configure and interact with the anaylsis. The workflow is explained in the following video.
 
