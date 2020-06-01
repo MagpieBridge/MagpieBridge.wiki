@@ -13,6 +13,6 @@
 - [Tutorial 7. Supported IDE Features Explained](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-7.-Supported-IDE-Features-Explained) (COMING SOON)
 - Tutorial 8 (COMING SOON)
 - Tutorial 9 (COMING SOON)
-- Tutorial 10 (COMING SOON)
+- [Tutorial 10. ProjectService Explained](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-10.-ProjectService-Explained)
 - [Tutorial 11. Configure different IDEs to use your MagpieBridge-based server](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-11.-Configure-different-IDEs-to-use-your-MagpieBridge-based-server) 
 
