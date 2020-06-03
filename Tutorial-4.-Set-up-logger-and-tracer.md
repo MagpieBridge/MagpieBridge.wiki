@@ -23,7 +23,7 @@ An example trace file is available here: [magpie_server_trace.lsp](https://raw.g
 ### Add custom logger
 
 Next we want to create our own logger that only logs diagnostics published by the server.
-
+**If you don't want to implement a logger by yourself, MagpieBridge also has a class [MessageLogger](https://github.com/MagpieBridge/MagpieBridge/blob/develop/src/main/java/magpiebridge/util/MessageLogger.java) which is ready to use.**
 For this we can extend the [ServerConfiguration](https://github.com/MagpieBridge/MagpieBridge/blob/develop/src/main/java/magpiebridge/core/ServerConfiguration.java) once more, by calling `defaultConfig.setMagpieMessageLogger(new DiagnosticsLogger());`
 ~~~java
 class DiagnosticsLogger implements MagpieMessageLogger {
@@ -69,6 +69,6 @@ class DiagnosticsLogger implements MagpieMessageLogger {
   }
 ~~~
 ***
-**If you don't want to implement a logger by yourself, MagpieBridge also has a class [MessageLogger](https://github.com/MagpieBridge/MagpieBridge/blob/develop/src/main/java/magpiebridge/util/MessageLogger.java) which is ready to use. **
+
 
 The finished code can be downloaded at [Tutorial4](https://github.com/MagpieBridge/Tutorial4)
