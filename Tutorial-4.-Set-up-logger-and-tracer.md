@@ -3,7 +3,6 @@ In this tutorial we will extend the code from Tutorial 2 to write a trace file t
 ### Add tracing
 
 To add the tracing, all we need to do is to create a `PrintWriter`that specifies, where the log is written to and add it to our [ServerConfiguration](https://github.com/MagpieBridge/MagpieBridge/blob/develop/src/main/java/magpiebridge/core/ServerConfiguration.java) in [TutorialMain.java](https://github.com/MagpieBridge/Tutorial4/blob/master/src/main/java/TutorialMain.java):
-**If you don't want to implement a logger by yourself, MagpieBridge also has a class [MessageLogger](https://github.com/MagpieBridge/MagpieBridge/blob/develop/src/main/java/magpiebridge/util/MessageLogger.java) which is ready to use.**
 ~~~java
     try {
       File logFile = Files.createTempFile("magpie_server_trace", ".lsp").toFile();
@@ -24,7 +23,7 @@ An example trace file is available here: [magpie_server_trace.lsp](https://raw.g
 
 Next we want to create our own logger that only logs diagnostics published by the server.
 For this we can extend the [ServerConfiguration](https://github.com/MagpieBridge/MagpieBridge/blob/develop/src/main/java/magpiebridge/core/ServerConfiguration.java) once more, by calling `defaultConfig.setMagpieMessageLogger(new DiagnosticsLogger());`
-
+**If you don't want to implement a logger by yourself, MagpieBridge also has a class [MessageLogger](https://github.com/MagpieBridge/MagpieBridge/blob/develop/src/main/java/magpiebridge/util/MessageLogger.java) which is ready to use.**
 ~~~java
 class DiagnosticsLogger implements MagpieMessageLogger {
 
