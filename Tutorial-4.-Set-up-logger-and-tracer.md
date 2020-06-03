@@ -1,6 +1,5 @@
 
 In this tutorial we will extend the code from Tutorial 2 to write a trace file that can be used to visualize the client server communication using the [LSP Inspector](https://microsoft.github.io/language-server-protocol/inspector/). Then we will also add our own logger, that can be used to log messages in our own custom format.
-***
 ### Add tracing
 
 To add the tracing, all we need to do is to create a `PrintWriter`that specifies, where the log is written to and add it to our [ServerConfiguration](https://github.com/MagpieBridge/MagpieBridge/blob/develop/src/main/java/magpiebridge/core/ServerConfiguration.java) in [TutorialMain.java](https://github.com/MagpieBridge/Tutorial4/blob/master/src/main/java/TutorialMain.java):
@@ -70,4 +69,6 @@ class DiagnosticsLogger implements MagpieMessageLogger {
   }
 ~~~
 ***
+**If you don't want to implement a logger by yourself, MagpieBridge also has a class [MessageLogger](https://github.com/MagpieBridge/MagpieBridge/blob/develop/src/main/java/magpiebridge/util/MessageLogger.java) which is ready to use. **
+
 The finished code can be downloaded at [Tutorial4](https://github.com/MagpieBridge/Tutorial4)
