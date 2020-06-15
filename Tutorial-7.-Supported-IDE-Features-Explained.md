@@ -1,5 +1,5 @@
 MagpieBridge focuses on the features related to analysis results.
-You only need to implement the [AnalysisResult](https://github.com/MagpieBridge/MagpieBridge/blob/develop/src/main/java/magpiebridge/core/AnalysisResult.java) interface.
+You need make sure you analysis results can be converted to class which implements the [AnalysisResult](https://github.com/MagpieBridge/MagpieBridge/blob/develop/src/main/java/magpiebridge/core/AnalysisResult.java) interface.
 ```java
 AnalysisResult result=new AnalysisResult{
    /**
