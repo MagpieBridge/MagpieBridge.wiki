@@ -54,7 +54,7 @@ AnalysisResult result=new AnalysisResult{
 
 }
 ```
-Use the method [MagpieServer.consume(...)](https://github.com/MagpieBridge/MagpieBridge/blob/9ba61c6e342ed2601099a229c864b089c7e9665c/src/main/java/magpiebridge/core/MagpieServer.java#L575) to consume your results. 
+Once your analysis produces a set of `AnalysisResult` objects, use the method [MagpieServer.consume(...)](https://github.com/MagpieBridge/MagpieBridge/blob/9ba61c6e342ed2601099a229c864b089c7e9665c/src/main/java/magpiebridge/core/MagpieServer.java#L575) to consume them. 
 For `AnalysisResult` with `Kind` equals to [`Diagnostic`](https://github.com/MagpieBridge/MagpieBridge/blob/9ba61c6e342ed2601099a229c864b089c7e9665c/src/main/java/magpiebridge/core/Kind.java#L11), the `MagpieServer` will convert it into diagnostic message which can be consumed by the clients (IDEs).
 Usually the clients will show the diagnostics in a Problem View, the relevant line of code will be marked by different kinds of markers (error, warning or information depends on DiagnosticSeverity return by the `serverity` method, the message explaining this diagnostic will also be shown in a hover message. The following screenshot shows an example in Eclipse.
 
