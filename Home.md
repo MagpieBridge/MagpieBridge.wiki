@@ -10,7 +10,7 @@
 - [Tutorial 4. Set up logger and tracer](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-4.-Set-up-logger-and-tracer)  
 - [Tutorial 5. MagpieServer Configuration Explained](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-5.-MagpieServer-Configuration-Explained)
 - [Tutorial 6. Integrate CLI Tools into IDEs with MagpieBridge](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-6.-Integrate-CLI-Tool-into-IDEs-with-MagpieBridge) 
-- [Tutorial 7. Supported IDE Features Explained](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-7.-Supported-IDE-Features-Explained) (COMING SOON)
+- [Tutorial 7. Supported IDE Features Explained](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-7.-Supported-IDE-Features-Explained) (WIP)
 - Tutorial 8 (COMING SOON)
 - Tutorial 9 (COMING SOON)
 - [Tutorial 10. ProjectService Explained](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-10.-ProjectService-Explained)
