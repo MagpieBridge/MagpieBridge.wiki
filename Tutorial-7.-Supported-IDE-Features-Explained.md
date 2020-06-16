@@ -1,7 +1,7 @@
 MagpieBridge focuses on the features related to analysis results.
 You need make sure you analysis results can be converted to class which implements the [AnalysisResult](https://github.com/MagpieBridge/MagpieBridge/blob/develop/src/main/java/magpiebridge/core/AnalysisResult.java) interface.
 ```java
-YourAnalysisResult implements AnalysisResult{
+class YourAnalysisResult implements AnalysisResult{
    /**
    * Kind.
    *
@@ -56,7 +56,7 @@ YourAnalysisResult implements AnalysisResult{
 ```
 Once your analysis produces a set of `AnalysisResult` objects, use the method [MagpieServer.consume(...)](https://github.com/MagpieBridge/MagpieBridge/blob/9ba61c6e342ed2601099a229c864b089c7e9665c/src/main/java/magpiebridge/core/MagpieServer.java#L575) to consume them. 
 For `AnalysisResult` with `Kind` equals to [`Diagnostic`](https://github.com/MagpieBridge/MagpieBridge/blob/9ba61c6e342ed2601099a229c864b089c7e9665c/src/main/java/magpiebridge/core/Kind.java#L11), the `MagpieServer` will convert it into diagnostic message which can be consumed by the clients (IDEs).
-Usually the clients will show the diagnostics in a Problem View, the relevant line of code will be marked by different kinds of markers (error, warning or information depends on DiagnosticSeverity return by the `serverity` method, the message explaining this diagnostic will also be shown in a hover message. The following screenshot shows an example in Eclipse.
+Usually the clients will show the diagnostics in a Problem View, the relevant line of code will be marked by different kinds of markers (error, warning or information depends on DiagnosticSeverity return by the `serverity` method), the message explaining this diagnostic will also be shown in a hover message. The following screenshot shows an example in Eclipse.
 
 ![](https://github.com/MagpieBridge/MagpieBridge/blob/develop/doc/cryptolsp.png?raw=true)
 
