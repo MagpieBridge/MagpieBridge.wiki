@@ -6,7 +6,7 @@
 - [Tutorial 3. How To Install a GitHub Maven Package](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-3.-How-To-Install-a-GitHub-Maven-Package)
 - [Tutorial 4. Set up logger and tracer](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-4.-Set-up-logger-and-tracer)
 - [Tutorial 5. MagpieServer Configuration Explained](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-5.-MagpieServer-Configuration-Explained)
-- [Tutorial 6. Integrate CLI Tool into IDEs with MagpieBridge](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-6.-Integrate-CLI-Tool-into-IDEs-with-MagpieBridge)
+- [Tutorial 6. Integrate CLI Tool into IDEs with MagpieBridge](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-6.-Integrate-Command-Line-Tool-into-IDEs-with-MagpieBridge)
 - [Tutorial 7. Supported IDE Features Explained](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-7.-Supported-IDE-Features-Explained)
 - [Tutorial 8. Supported Code Actions Related To A Diagnostic](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-8.-Supported-Code-Actions-Related-To-A-Diagnostic)
 - [Tutorial 9. Different Analysis Types Explained](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-9.-Different-Analysis-Types-Explained)
