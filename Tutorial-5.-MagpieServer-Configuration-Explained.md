@@ -89,6 +89,41 @@ public void configure(List<ConfigurationOption> configuration) {
 ```
 3. Once the user configures the options in the HTML page and clicks the `Submitt Configuration` button, the method `configure(List<ConfigurationOption> configuration)` (see code above) will be called automatically by the `MagpieServer`. The parameter `configuration` contains the options configured by the user in the HMTL page and should be used to configure the analysis. 
 
+4. Also, different configuration options can be shown on the controller page based on the input given by the user in the previous controller page.
+
+```java
+class ToolA implements ToolAnalysis{
+//ToolAnalysis is the interface for integrating CLI tools with MagpieBridge and a sub-interface of Analysis.
+//You can also implements the interface ServerAnalysis 
+
+public void initialConfiguration() {
+   //Set up the initial configuration option in the global variable options.
+   // Call this method in the analysis constructor
+}
+
+@Override
+public List<ConfigurationOption> getConfigurationOptions() { 
+  // Returns the global variable options, initially set by the analysis constructor.
+  return options;
+}
+
+@Override
+public List<ConfigurationAction> getConfiguredActions() {
+    // We leave it empty, since MagpieServer adds Run Analysis button for us with the configuration in Step 1.
+    return Collections.emptyList();
+}
+
+@Override
+public void configure(List<ConfigurationOption> configuration) {
+    for (ConfigurationOption o : configuration){
+        // use the options to change the configuration options in the global variable options    
+    } 
+}
+
+...
+}
+```
+
 ## 3. Configure code actions attached to diagnostics
 Please read [Tutorial 8](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-8.-Supported-Code-Actions-Related-To-A-Diagnostic).
 ## 4. Configure LSP Message Tracer
