@@ -89,7 +89,7 @@ public void configure(List<ConfigurationOption> configuration) {
 ```
 3. Once the user configures the options in the HTML page and clicks the `Submitt Configuration` button, the method `configure(List<ConfigurationOption> configuration)` (see code above) will be called automatically by the `MagpieServer`. The parameter `configuration` contains the options configured by the user in the HMTL page and should be used to configure the analysis. 
 
-4. Also, different configuration options can be shown on the controller page based on the input given by the user in the previous controller page. Below example shows how we can change the controller page based on the user input. In the below example, it shows the two option "option 1" and "option2".
+4. Also, different configuration options can be shown on the controller page based on the input given by the user in the previous controller page. The below example shows how we can change the controller page based on the user input. In the below example, initially, it shows the two options "option 1" and "option2".
 If the user selects option 2 then it configures the analysis based on option 2 and the configuration page remains the same. If the user selects option 1, then it clears the initial configuration options and shows the sub-option 1.1 and 1.2.
 
 ```java
