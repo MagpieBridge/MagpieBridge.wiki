@@ -93,9 +93,10 @@ public void configure(List<ConfigurationOption> configuration) {
 
 ```java
 class ToolA implements ToolAnalysis{
+//Global variable configuration options used to change dynamically
 private List<ConfigurationOption> options= new ArrayList<>();
 
-//Analysis constructor, that initialize the configuration options.
+//Analysis constructor, that initialize the configuration options for the first time.
 public ToolA() {
    initialConfiguration();
 }
@@ -116,8 +117,11 @@ public List<ConfigurationOption> getConfigurationOptions() {
   return options;
 }
 
+//This method is used to change the variable options, if user selects the configration option 1 in the inital configuration page.
 public void addOption1SubOptions() {
+   // Clear the initial configuration options.
    options.clear();
+   
    ConfigurationOption o11 = new ConfigurationOption("sub option 1.1", OptionType.checkbox, "true"); 
    ConfigurationOption o12 = new ConfigurationOption("sub option 1.2", OptionType.checkbox);
    options.add(o11);
@@ -126,19 +130,19 @@ public void addOption1SubOptions() {
 
 @Override
 public void configure(List<ConfigurationOption> configuration) {
-    for (ConfigurationOption o : configuration){
-        // use the options to change the configuration options in the global variable options    
-		if ("option 1".equals(configOption.getName())) {
-			if (configOption.getValueAsBoolean()) {
-				addOption1SubOptions();
-			}
-		} else if ("option 2".equals(configOption.getName())) {
-			//Configure the analysis based on the option 2
-		} else if ("sub option 1.1".equals(configOption.getName())) {
-			//Configure the analysis based on the option 1.1
-		} else if ("sub option 1.2".equals(configOption.getName())) {
-			//Configure the analysis based on the option 1.2
-		}
+   for (ConfigurationOption o : configuration){
+      // use the options to change the configuration options in the global variable options    
+      if ("option 1".equals(configOption.getName())) {
+         if (configOption.getValueAsBoolean()) {
+            addOption1SubOptions();
+         }
+      } else if ("option 2".equals(configOption.getName())) {
+         //Configure the analysis based on the option 2
+      } else if ("sub option 1.1".equals(configOption.getName())) {
+         //Configure the analysis based on the option 1.1
+      } else if ("sub option 1.2".equals(configOption.getName())) {
+         //Configure the analysis based on the option 1.2
+      }
     } 
 }
 
