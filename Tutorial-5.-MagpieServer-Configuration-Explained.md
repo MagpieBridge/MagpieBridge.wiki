@@ -117,7 +117,8 @@ public List<ConfigurationOption> getConfigurationOptions() {
   return options;
 }
 
-//This method is used to change the variable options, if user selects the configration option 1 in the inital configuration page.
+//This method is used to change the variable options, if user selects the configration option 1 in the 
+//inital configuration page.
 public void addOption1SubOptions() {
    // Clear the initial configuration options.
    options.clear();
@@ -132,16 +133,16 @@ public void addOption1SubOptions() {
 public void configure(List<ConfigurationOption> configuration) {
    for (ConfigurationOption o : configuration){
       // use the options to change the configuration options in the global variable options    
-      if ("option 1".equals(configOption.getName())) {
-         if (configOption.getValueAsBoolean()) {
-            addOption1SubOptions();
+      if ("option 1".equals(configOption.getName())) {  //Check id the option is option 1
+         if (configOption.getValueAsBoolean()) {        //Check is user selected the option 1
+            addOption1SubOptions();                     //If selected, then change and show sub option configuration page
          }
       } else if ("option 2".equals(configOption.getName())) {
-         //Configure the analysis based on the option 2
+         //Configure the analysis based on the option 2 and still shows the initial configuration option
       } else if ("sub option 1.1".equals(configOption.getName())) {
-         //Configure the analysis based on the option 1.1
+         //Configure the analysis based on the option 1.1 and still shows the sub option configuration page
       } else if ("sub option 1.2".equals(configOption.getName())) {
-         //Configure the analysis based on the option 1.2
+         //Configure the analysis based on the option 1.2 and still shows the sub option configuration page
       }
     } 
 }
