@@ -89,7 +89,8 @@ public void configure(List<ConfigurationOption> configuration) {
 ```
 3. Once the user configures the options in the HTML page and clicks the `Submitt Configuration` button, the method `configure(List<ConfigurationOption> configuration)` (see code above) will be called automatically by the `MagpieServer`. The parameter `configuration` contains the options configured by the user in the HMTL page and should be used to configure the analysis. 
 
-4. Also, different configuration options can be shown on the controller page based on the input given by the user in the previous controller page.
+4. Also, different configuration options can be shown on the controller page based on the input given by the user in the previous controller page. Below example shows how we can change the controller page based on the user input. In the below example, it shows the two option "option 1" and "option2".
+If the user selects option 2 then it configures the analysis based on option 2 and the configuration page remains the same. If the user selects option 1, then it clears the initial configuration options and shows the sub-option 1.1 and 1.2.
 
 ```java
 class ToolA implements ToolAnalysis{
@@ -132,9 +133,8 @@ public void addOption1SubOptions() {
 @Override
 public void configure(List<ConfigurationOption> configuration) {
    for (ConfigurationOption o : configuration){
-      // use the options to change the configuration options in the global variable options    
-      if ("option 1".equals(configOption.getName())) {  //Check id the option is option 1
-         if (configOption.getValueAsBoolean()) {        //Check is user selected the option 1
+      if ("option 1".equals(configOption.getName())) {  //Check if the option is option 1
+         if (configOption.getValueAsBoolean()) {        //Check iF user selected the option 1
             addOption1SubOptions();                     //If selected, then change and show sub option configuration page
          }
       } else if ("option 2".equals(configOption.getName())) {
