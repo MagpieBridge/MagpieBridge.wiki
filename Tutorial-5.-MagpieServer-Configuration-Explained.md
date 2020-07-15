@@ -93,12 +93,21 @@ public void configure(List<ConfigurationOption> configuration) {
 
 ```java
 class ToolA implements ToolAnalysis{
-//ToolAnalysis is the interface for integrating CLI tools with MagpieBridge and a sub-interface of Analysis.
-//You can also implements the interface ServerAnalysis 
+private List<ConfigurationOption> options= new ArrayList<>();
+
+//Analysis constructor, that initialize the configuration options.
+public ToolA() {
+   initialConfiguration();
+}
 
 public void initialConfiguration() {
-   //Set up the initial configuration option in the global variable options.
+   // Set up the initial configuration option in the global variable options.
    // Call this method in the analysis constructor
+   
+   ConfigurationOption o1 = new ConfigurationOption("option 1", OptionType.checkbox, "true"); 
+   ConfigurationOption o2 = new ConfigurationOption("option 2", OptionType.checkbox);
+   options.add(o1);
+   options.add(o2);
 }
 
 @Override
@@ -107,16 +116,29 @@ public List<ConfigurationOption> getConfigurationOptions() {
   return options;
 }
 
-@Override
-public List<ConfigurationAction> getConfiguredActions() {
-    // We leave it empty, since MagpieServer adds Run Analysis button for us with the configuration in Step 1.
-    return Collections.emptyList();
+public void addOption1SubOptions() {
+   options.clear();
+   ConfigurationOption o11 = new ConfigurationOption("sub option 1.1", OptionType.checkbox, "true"); 
+   ConfigurationOption o12 = new ConfigurationOption("sub option 1.2", OptionType.checkbox);
+   options.add(o11);
+   options.add(o12);
 }
 
 @Override
 public void configure(List<ConfigurationOption> configuration) {
     for (ConfigurationOption o : configuration){
         // use the options to change the configuration options in the global variable options    
+		if ("option 1".equals(configOption.getName())) {
+			if (configOption.getValueAsBoolean()) {
+				addOption1SubOptions();
+			}
+		} else if ("option 2".equals(configOption.getName())) {
+			//Configure the analysis based on the option 2
+		} else if ("sub option 1.1".equals(configOption.getName())) {
+			//Configure the analysis based on the option 1.1
+		} else if ("sub option 1.2".equals(configOption.getName())) {
+			//Configure the analysis based on the option 1.2
+		}
     } 
 }
 
