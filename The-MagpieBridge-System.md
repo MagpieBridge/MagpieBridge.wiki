@@ -4,7 +4,7 @@ MagpieBridge needs to support various analysis tools that were built on top of d
     <img src="https://github.com/MagpieBridge/MagpieBridge/blob/master/doc/system.PNG">
 </p>
 
-## MapgieBridge **is not limited** for analyses which are designed for Java applications. 
+## MagpieBridge **is not limited** for analyses which are designed for Java applications. 
 WALA has also Python and JavaScript front ends. Thus, any WALA-based analysis for Python and JavaScript can be integrated into IDEs and editors with MagpieBridge. 
 Moreover, MagpieBridge has been designed in a general way such that **any** analysis which has a command line interface and outputs analysis results with source code information can use MagpieBridge for IDE integration. 
 
