@@ -190,6 +190,77 @@ public void configure(List<ConfigurationOption> configuration) {
 ```
 
 2. Alert the user with alert configuration option: Most of the cases, the user can provide the invalid user input. In this scenario, we would like to alert the user with some alert message to inform the user. This can be achieved using the alert configuration option type in Magpie.
+In the below example, the user can provide the path to the Java files to analyze. If the user provides the invalid path then we need to alert the user stating that the given path is invalid. This can be achieved using the alert option type in Magpie.
+
+```java
+class ToolA implements ToolAnalysis{
+//Global variable configuration options used to change dynamically
+private List<ConfigurationOption> options= new ArrayList<>();
+
+//Analysis constructor, that initialize the configuration options for the first time.
+public ToolA() {
+   initialConfiguration();
+}
+
+public void initialConfiguration() {
+   // Set up the initial configuration option in the global variable options.
+   // Call this method in the analysis constructor
+   
+   options.clear();
+   ConfigurationOption javaPathRequesting = new ConfigurationOption("Path of Java files for analysis", OptionType.text);
+   options.add(javaPathRequesting);
+}
+
+@Override
+public List<ConfigurationOption> getConfigurationOptions() { 
+  // Returns the global variable options, initially set by the analysis constructor.
+  return options;
+}
+
+@Override
+public void configure(List<ConfigurationOption> configuration) {
+	for (ConfigurationOption o : configuration){
+		if ("Path of Java files for analysis".equals(configOption.getName())) {
+			String specPath = o.getValue();
+
+			if (specPath == null || "".equals(specPath)) {
+				initialConfigurationOption();
+				ConfigurationOption o1 = new ConfigurationOption(
+                    "Please enter the path for Java files for analysis!!!",
+                    OptionType.alert
+				);
+				options.add(o1);
+			}
+
+			File file = new File(specPath);
+
+			if (file.exists()) {
+				if (file.isDirectory()) {
+					initialConfigurationOption();
+					// Configure the analysis with the given path
+				} else {
+					initialConfigurationOption();
+					ConfigurationOption o1 = new ConfigurationOption(
+                        "Given FluentTQL Specification's path is not a directory!!! \nPlease give valid directory name.",
+                        OptionType.alert
+					);
+					options.add(o1);
+				}
+			} else {
+				initialConfigurationOption();
+				ConfigurationOption o1 = new ConfigurationOption(
+                    "Given FluentTQL Specification's path does not exist!!!",
+                    OptionType.alert
+				);
+				options.add(o1);
+			}
+		} 
+    } 
+}
+
+...
+}
+```
 
 ## 4. Configure code actions attached to diagnostics
 Please read [Tutorial 8](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-8.-Supported-Code-Actions-Related-To-A-Diagnostic).
