@@ -189,6 +189,8 @@ public void configure(List<ConfigurationOption> configuration) {
 }
 ```
 
+2. Alert the user with alert configuration option: Most of the cases, the user can provide the invalid user input. In this scenario, we would like to alert the user with some alert message to inform the user. This can be achieved using the alert configuration option type in Magpie.
+
 ## 4. Configure code actions attached to diagnostics
 Please read [Tutorial 8](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-8.-Supported-Code-Actions-Related-To-A-Diagnostic).
 ## 5. Configure LSP Message Tracer
