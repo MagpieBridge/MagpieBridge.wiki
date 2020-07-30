@@ -153,7 +153,7 @@ public void configure(List<ConfigurationOption> configuration) {
 
 ## 3. More features to the Configuration option.
 1. Additional features to the checkbox: 
-If we would like more features to the checkbox like selecting all the children checkbox when the parent checkbox is selected, this can be achieved by using the class CheckBox (sub-class of ConfigurationOption). In the below example, We allow the user to select the different types of security vulnerabilities to be searched while analyzing the program. Parent checkbox is "Select all types of vulnerabilities". This checkbox contains different types of vulnerabilities as its child checkbox. By selecting the parent "Select all types of vulnerabilities" checkbox, it selects all its children checkboxes and by de-selecting the parent checkbox, it de-selects all its children checkboxes. 
+If we would like more features to the checkbox like selecting all the children checkbox when the parent checkbox is selected (for now Magpie supports only this, in future more additional features to checkbox can be added), this can be achieved by using the class CheckBox (sub-class of ConfigurationOption). In the below example, We allow the user to select the different types of security vulnerabilities to be searched while analyzing the program. Parent checkbox is "Select all types of vulnerabilities". This checkbox contains different types of vulnerabilities as its child checkbox. By selecting the parent "Select all types of vulnerabilities" checkbox, it selects all its children checkboxes and by de-selecting the parent checkbox, it de-selects all its children checkboxes. 
 
 ```java
 class ToolA implements ToolAnalysis{
