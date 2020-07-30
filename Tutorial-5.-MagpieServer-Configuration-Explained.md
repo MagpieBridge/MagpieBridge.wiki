@@ -190,7 +190,7 @@ public void configure(List<ConfigurationOption> configuration) {
 ```
 
 2. Alert the user with alert configuration option: Most of the cases, the user can provide the invalid user input. In this scenario, we would like to alert the user with some alert message to inform the user. This can be achieved using the alert configuration option type in Magpie.
-In the below example, the user can provide the path to the Java files to analyze. If the user provides the invalid path then we need to alert the user stating that the given path is invalid. This can be achieved using the alert option type in Magpie.
+In the below example, the user can provide the path to the Java files to analyze. If the user provides the invalid path then we need to alert the user stating that the given path is invalid. This can be achieved using the alert option type in Magpie. Be careful with the alert, once we set the alert option, then in the next time remember to remove it otherwise, every time user submits, alert will be displayed.
 
 ```java
 class ToolA implements ToolAnalysis{
@@ -234,7 +234,7 @@ public void configure(List<ConfigurationOption> configuration) {
         options.add(o1);
 
       } else {
-        //Set the initial cojnfiguration, because we dont need alert now, otherwise everythime user submit, alert will be displayed.
+        //Set the initial configuration because we don't need alert now, otherwise, every time user submits, an alert will be displayed.
         initialConfigurationOption();
 
         //Configure the analysis with the valid input
