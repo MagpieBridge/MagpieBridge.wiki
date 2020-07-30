@@ -231,31 +231,8 @@ public void configure(List<ConfigurationOption> configuration) {
 	  );
 	  options.add(o1);
 	}
-
-	File file = new File(specPath);
-
-	if (file.exists()) {
-	  if (file.isDirectory()) {
-	  initialConfigurationOption();
-	  // Configure the analysis with the given path
-	} else {
-	  initialConfigurationOption();
-	  ConfigurationOption o1 = new ConfigurationOption(
-            "Given FluentTQL Specification's path is not a directory!!! \nPlease give valid directory name.",
-            OptionType.alert
-	);
-	options.add(o1);
-      }
-    } else {
-      initialConfigurationOption();
-      ConfigurationOption o1 = new ConfigurationOption(
-        "Given FluentTQL Specification's path does not exist!!!",
-        OptionType.alert
-      );
-      options.add(o1);
+      }  
     }
-  }  
-}
 
 ...
 }
