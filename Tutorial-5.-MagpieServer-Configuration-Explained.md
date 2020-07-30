@@ -158,16 +158,6 @@ If we would like more features to the checkbox like selecting all the children c
 ```java
 class ToolA implements ToolAnalysis{
 
-public void initialConfiguration() {
-   // Set up the initial configuration option in the global variable options.
-   // Call this method in the analysis constructor
-   
-   ConfigurationOption o1 = new ConfigurationOption("option 1", OptionType.checkbox, "true"); 
-   ConfigurationOption o2 = new ConfigurationOption("option 2", OptionType.checkbox);
-   options.add(o1);
-   options.add(o2);
-}
-
 @Override
 public List<ConfigurationOption> getConfigurationOptions() { 
   private List<ConfigurationOption> options= new ArrayList<>();
@@ -188,32 +178,10 @@ public List<ConfigurationOption> getConfigurationOptions() {
   return options;
 }
 
-//This method is used to change the variable options, if user selects the configration option 1 in the 
-//inital configuration page.
-public void addOption1SubOptions() {
-   // Clear the initial configuration options.
-   options.clear();
-   
-   ConfigurationOption o11 = new ConfigurationOption("sub option 1.1", OptionType.checkbox, "true"); 
-   ConfigurationOption o12 = new ConfigurationOption("sub option 1.2", OptionType.checkbox);
-   options.add(o11);
-   options.add(o12);
-}
-
 @Override
 public void configure(List<ConfigurationOption> configuration) {
    for (ConfigurationOption o : configuration){
-      if ("option 1".equals(configOption.getName())) {  //Check if the option is option 1
-         if (configOption.getValueAsBoolean()) {        //Check iF user selected the option 1
-            addOption1SubOptions();                     //If selected, then change and show sub option configuration page
-         }
-      } else if ("option 2".equals(configOption.getName())) {
-         //Configure the analysis based on the option 2 and still shows the initial configuration option
-      } else if ("sub option 1.1".equals(configOption.getName())) {
-         //Configure the analysis based on the option 1.1 and still shows the sub option configuration page
-      } else if ("sub option 1.2".equals(configOption.getName())) {
-         //Configure the analysis based on the option 1.2 and still shows the sub option configuration page
-      }
+       //Configure the analysis based on the user input through configuration page.
     } 
 }
 
