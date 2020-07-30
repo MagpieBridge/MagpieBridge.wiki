@@ -199,16 +199,16 @@ private List<ConfigurationOption> options= new ArrayList<>();
 
 //Analysis constructor, that initialize the configuration options for the first time.
 public ToolA() {
-   initialConfiguration();
+  initialConfiguration();
 }
 
 public void initialConfiguration() {
-   // Set up the initial configuration option in the global variable options.
-   // Call this method in the analysis constructor
+  // Set up the initial configuration option in the global variable options.
+  // Call this method in the analysis constructor
    
-   options.clear();
-   ConfigurationOption javaPathRequesting = new ConfigurationOption("Path of Java files for analysis", OptionType.text);
-   options.add(javaPathRequesting);
+  options.clear();
+  ConfigurationOption javaPathRequesting = new ConfigurationOption("Path of Java files for analysis", OptionType.text);
+  options.add(javaPathRequesting);
 }
 
 @Override
@@ -219,43 +219,42 @@ public List<ConfigurationOption> getConfigurationOptions() {
 
 @Override
 public void configure(List<ConfigurationOption> configuration) {
-	for (ConfigurationOption o : configuration){
-		if ("Path of Java files for analysis".equals(configOption.getName())) {
-			String specPath = o.getValue();
+  for (ConfigurationOption o : configuration){
+    if ("Path of Java files for analysis".equals(configOption.getName())) {
+      String specPath = o.getValue();
 
-			if (specPath == null || "".equals(specPath)) {
-				initialConfigurationOption();
-				ConfigurationOption o1 = new ConfigurationOption(
-                    "Please enter the path for Java files for analysis!!!",
-                    OptionType.alert
-				);
-				options.add(o1);
-			}
+        if (specPath == null || "".equals(specPath)) {
+          initialConfigurationOption();
+	  ConfigurationOption o1 = new ConfigurationOption(
+            "Please enter the path for Java files for analysis!!!",
+            OptionType.alert
+	  );
+	  options.add(o1);
+	}
 
-			File file = new File(specPath);
+	File file = new File(specPath);
 
-			if (file.exists()) {
-				if (file.isDirectory()) {
-					initialConfigurationOption();
-					// Configure the analysis with the given path
-				} else {
-					initialConfigurationOption();
-					ConfigurationOption o1 = new ConfigurationOption(
-                        "Given FluentTQL Specification's path is not a directory!!! \nPlease give valid directory name.",
-                        OptionType.alert
-					);
-					options.add(o1);
-				}
-			} else {
-				initialConfigurationOption();
-				ConfigurationOption o1 = new ConfigurationOption(
-                    "Given FluentTQL Specification's path does not exist!!!",
-                    OptionType.alert
-				);
-				options.add(o1);
-			}
-		} 
-    } 
+	if (file.exists()) {
+	  if (file.isDirectory()) {
+	  initialConfigurationOption();
+	  // Configure the analysis with the given path
+	} else {
+	  initialConfigurationOption();
+	  ConfigurationOption o1 = new ConfigurationOption(
+            "Given FluentTQL Specification's path is not a directory!!! \nPlease give valid directory name.",
+            OptionType.alert
+	);
+	options.add(o1);
+      }
+    } else {
+      initialConfigurationOption();
+      ConfigurationOption o1 = new ConfigurationOption(
+        "Given FluentTQL Specification's path does not exist!!!",
+        OptionType.alert
+      );
+      options.add(o1);
+    }
+  }  
 }
 
 ...
