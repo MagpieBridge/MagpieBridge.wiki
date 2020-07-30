@@ -170,9 +170,9 @@ public List<ConfigurationOption> getConfigurationOptions() {
   ConfigurationOption o3 = new ConfigurationOption("XPATHi", OptionType.checkbox, "true"); 
   ...
 
-  myOption.addChild(01);
-  myOption.addChild(02);
-  myOption.addChild(03);
+  myOption.addChild(o1);
+  myOption.addChild(o2);
+  myOption.addChild(o3);
   ...
 
   options.add(myOption);
