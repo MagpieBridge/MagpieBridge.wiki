@@ -151,7 +151,75 @@ public void configure(List<ConfigurationOption> configuration) {
 }
 ```
 
-## 3. More features with the Configuration option.
+## 3. More features to the Configuration option.
+1. Additional features to the checkbox.
+If we would like more features to the checkbox like selecting all the children checkbox when the parent checkbox is selected, this can be achieved by using the class CheckBox (sub-class of ConfigurationOption). In the below example, We allow the user to select the different types of security vulnerabilities to be searched while analyzing the program. Parent checkbox is "Select all types of vulnerabilities". This checkbox contains different types of vulnerabilities as its child checkbox. By selecting the parent "Select all types of vulnerabilities" checkbox, it selects all its children checkbox and by de-selecting the parent checkbox, it de-selects all its children checkboxes. 
+
+```java
+class ToolA implements ToolAnalysis{
+
+public void initialConfiguration() {
+   // Set up the initial configuration option in the global variable options.
+   // Call this method in the analysis constructor
+   
+   ConfigurationOption o1 = new ConfigurationOption("option 1", OptionType.checkbox, "true"); 
+   ConfigurationOption o2 = new ConfigurationOption("option 2", OptionType.checkbox);
+   options.add(o1);
+   options.add(o2);
+}
+
+@Override
+public List<ConfigurationOption> getConfigurationOptions() { 
+  private List<ConfigurationOption> options= new ArrayList<>();
+
+  CheckBox myOption = new CheckBox("Select all types of vulnerabilities", "true");
+  myOption.setChildSelectable(true);
+
+  ConfigurationOption o1 = new ConfigurationOption("SQLi", OptionType.checkbox, "true"); 
+  ConfigurationOption o2 = new ConfigurationOption("LDAP", OptionType.checkbox, "true"); 
+  ConfigurationOption o3 = new ConfigurationOption("XPATHi", OptionType.checkbox, "true"); 
+  ...
+
+  myOption..addChild(01);
+  myOption..addChild(02);
+  myOption..addChild(03);
+  ...
+
+  return options;
+}
+
+//This method is used to change the variable options, if user selects the configration option 1 in the 
+//inital configuration page.
+public void addOption1SubOptions() {
+   // Clear the initial configuration options.
+   options.clear();
+   
+   ConfigurationOption o11 = new ConfigurationOption("sub option 1.1", OptionType.checkbox, "true"); 
+   ConfigurationOption o12 = new ConfigurationOption("sub option 1.2", OptionType.checkbox);
+   options.add(o11);
+   options.add(o12);
+}
+
+@Override
+public void configure(List<ConfigurationOption> configuration) {
+   for (ConfigurationOption o : configuration){
+      if ("option 1".equals(configOption.getName())) {  //Check if the option is option 1
+         if (configOption.getValueAsBoolean()) {        //Check iF user selected the option 1
+            addOption1SubOptions();                     //If selected, then change and show sub option configuration page
+         }
+      } else if ("option 2".equals(configOption.getName())) {
+         //Configure the analysis based on the option 2 and still shows the initial configuration option
+      } else if ("sub option 1.1".equals(configOption.getName())) {
+         //Configure the analysis based on the option 1.1 and still shows the sub option configuration page
+      } else if ("sub option 1.2".equals(configOption.getName())) {
+         //Configure the analysis based on the option 1.2 and still shows the sub option configuration page
+      }
+    } 
+}
+
+...
+}
+```
 
 ## 4. Configure code actions attached to diagnostics
 Please read [Tutorial 8](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-8.-Supported-Code-Actions-Related-To-A-Diagnostic).
