@@ -223,16 +223,25 @@ public void configure(List<ConfigurationOption> configuration) {
     if ("Path of Java files for analysis".equals(configOption.getName())) {
       String specPath = o.getValue();
 
-        if (specPath == null || "".equals(specPath)) {
-          initialConfigurationOption();
+        if (specPath == null || "".equals(specPath)) {   //Invalid user input
+          initialConfigurationOption();    //Set the initial configuration, because if there are any alert set by the previous. we need to remove it.
+
+          //Then add the alert configuration on top of the initial configuration options.
 	  ConfigurationOption o1 = new ConfigurationOption(
-            "Please enter the path for Java files for analysis!!!",
-            OptionType.alert
-	  );
-	  options.add(o1);
-	}
-      }  
+          "Please enter the path for Java files for analysis!!!",
+          OptionType.alert
+	);
+        options.add(o1);
+
+      } else {
+        //Set the initial cojnfiguration, because we dont need alert now, otherwise everythime user submit, alert will be displayed.
+        initialConfigurationOption();
+
+        //Configure the analysis with the valid input
+        ...
     }
+  }  
+}
 
 ...
 }
