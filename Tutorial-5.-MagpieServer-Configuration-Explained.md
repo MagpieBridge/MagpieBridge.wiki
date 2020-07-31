@@ -151,7 +151,7 @@ public void configure(List<ConfigurationOption> configuration) {
 }
 ```
 
-## 3. More features related to ConfigurationOption.
+## 3. More features related to ConfigurationOption
 1. Additional features to the checkbox: 
 If we would like more features to the checkbox like selecting all the children checkboxes when the parent checkbox is selected (for now MagpieBridge supports only this, in future more additional features to checkbox can be added), this can be achieved by using the class [`CheckBox`](https://github.com/MagpieBridge/MagpieBridge/blob/26767209429b0f27a5cecfa8d38022cbd7682623/src/main/java/magpiebridge/core/analysis/configuration/htmlElement/CheckBox.java) (a subclass of `ConfigurationOption`). In the below example, we allow the user to select the different types of security vulnerabilities to be searched while analyzing the program. Parent checkbox is "Select all types of vulnerabilities". This checkbox contains different types of vulnerabilities as its child checkbox. By selecting the parent "Select all types of vulnerabilities" checkbox, it selects all its children checkboxes and by de-selecting the parent checkbox, it de-selects all its children checkboxes. By default, the `ChildSelectable` feature is enabled in the `CheckBox` class. This feature can be disabled or enabled using the method `setChildSelectable`.
 
