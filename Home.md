@@ -12,5 +12,5 @@
 - [Supported IDE Features Explained](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-7.-Supported-IDE-Features-Explained)
 - [ProjectService Explained](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-10.-ProjectService-Explained)
 - [Configure different IDEs to use your MagpieBridge-based server](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-11.-Configure-different-IDEs-to-use-your-MagpieBridge-based-server) 
-- [How to install a GitHub Maven package](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-3.-How-To-Install-a-GitHub-Maven-Package) **Note:** Older versions (till 0.0.9) of MagpieBridge were deployed as GitHub Maven Packages. 
+- [How to install a GitHub Maven package](https://github.com/MagpieBridge/MagpieBridge/wiki/Tutorial-3.-How-To-Install-a-GitHub-Maven-Package) **Note:** Older versions (till 0.0.9) of MagpieBridge were deployed as GitHub Maven Packages. You should always use the latest release that is available from the Maven Central. 
 
