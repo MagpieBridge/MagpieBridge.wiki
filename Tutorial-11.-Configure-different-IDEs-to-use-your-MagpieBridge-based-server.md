@@ -19,6 +19,8 @@ Tested version for this tutorial is Eclipse Photon Release 4.8.0
 - Configure Eclipse to run `RunMagpieServer` as a language server for language X.
    - Open `Eclipse >> Window >> Preferences >> Language Servers`
    - Click `add >> Text >> X Source File >> Program >> RunMagpieServer >> OK` 
+   - If you dont find X Source File, then add it by yourself in Eclipse : 
+`Preference - > Language server - >  click a small link called content-types - >  add new content type and file associations` 
 
 ## IntelliJ/Android Studio
 - Install the [IntelliJLSP](https://github.com/MagpieBridge/IntelliJLSP) plugin by following the instructions in README.md. 
